@@ -1,4 +1,20 @@
 <?php
+/** @var array $v  accent, layout (full|cutout), crumbs, eyebrow, h1, intro, image, cta1_label, cta1_url, cta2_label, cta2_url */
+if ( 'full' === ( $v['layout'] ?? '' ) ) : ?>
+<section class="tt-av-hero-full relative flex h-[100svh] min-h-[640px] flex-col justify-end overflow-hidden bg-[#041628] text-white">
+	<?php if ( ! empty( $v['image'] ) ) : ?><img src="<?php echo esc_url( $v['image'] ); ?>" alt="" data-av-parallax class="absolute inset-x-0 -top-[5%] h-[110%] w-full object-cover" /><?php endif; ?>
+	<span class="absolute inset-0 bg-[#041628]/55"></span>
+	<div class="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10">
+		<?php if ( ! empty( $v['eyebrow'] ) ) : ?><p style="--d:.05s" class="tt-av-in mb-5 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#8fd3f7]"><?php echo esc_html( $v['eyebrow'] ); ?></p><?php endif; ?>
+		<h1 style="--d:.15s" class="tt-av-in max-w-[20ch] text-[2.4rem] font-bold leading-[1.06] tracking-[-0.02em] sm:text-6xl lg:text-[4.25rem]"><?php echo esc_html( $v['h1'] ); ?></h1>
+		<div style="--d:.35s" class="tt-av-in mt-10 flex flex-wrap items-center gap-3">
+			<?php if ( ! empty( $v['cta1_label'] ) ) tecknotrove_the_button( $v['cta1_label'], [ 'href' => $v['cta1_url'] ?: '#contact', 'variant' => 'brand', 'sweep' => 'dark' ] ); ?>
+			<?php if ( ! empty( $v['cta2_label'] ) ) tecknotrove_the_button( $v['cta2_label'], [ 'href' => $v['cta2_url'] ?: '#', 'variant' => 'outline-light', 'sweep' => 'blue' ] ); ?>
+		</div>
+	</div>
+</section>
+<?php return; endif; ?>
+<?php
 /** @var array $v  accent, crumbs[label,url], eyebrow, h1, intro, image, cta1_label, cta1_url, cta2_label, cta2_url
  *  Cutout hero: image in a rounded frame; page-coloured notches are cut out of the bottom corners for the buttons and the lead text. */
 $accent = $v['accent'] ?: '#0091d1';

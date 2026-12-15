@@ -48,7 +48,7 @@
     var onAvNavScroll = function () {
       var y = window.scrollY;
       // dark logo/menu once the dark hero frame has scrolled out from under the bar
-      var heroF = document.querySelector(".tt-av-hero-frame");
+      var heroF = document.querySelector(".tt-av-hero-frame, .tt-av-hero-full");
       var heroEnd = heroF ? heroF.getBoundingClientRect().bottom + y - 60 : 40;
       avNav.classList.toggle("is-solid", y > heroEnd);
       lastY = y;
@@ -679,6 +679,42 @@
     window.addEventListener("scroll", hlCheck, { passive: true });
     window.addEventListener("load", hlCheck);
     hlCheck();
+  }
+
+  /* ---------- Aviation: light / dark switch ---------- */
+  var themeBtn = document.getElementById("tt-av-theme");
+  if (themeBtn) {
+    var applyTheme = function (dark) {
+      if (dark) document.documentElement.setAttribute("data-theme", "dark"); else document.documentElement.removeAttribute("data-theme");
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    };
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark");
+    themeBtn.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+      applyTheme(dark);
+      try { localStorage.setItem("tt-theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+  }
+
+  /* ---------- Aviation: parallax photos ([data-px] = speed; image is oversized inside an overflow-hidden frame) ---------- */
+  var pxEls = Array.prototype.slice.call(document.querySelectorAll("[data-px]"));
+  if (pxEls.length && !reduceMotion) {
+    var pxTick = false;
+    var pxUpdate = function () {
+      pxTick = false;
+      var vh = window.innerHeight;
+      pxEls.forEach(function (el) {
+        var r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var d = (r.top + r.height / 2) - vh / 2;
+        el.style.transform = "translate3d(0," + (-d * parseFloat(el.getAttribute("data-px") || "0.1")).toFixed(1) + "px,0)";
+      });
+    };
+    var pxKick = function () { if (!pxTick) { pxTick = true; requestAnimationFrame(pxUpdate); } };
+    window.addEventListener("scroll", pxKick, { passive: true });
+    window.addEventListener("resize", pxKick);
+    pxUpdate();
   }
 
   /* ---------- Generic scroll-reveal: [data-reveal] fades/slides in ---------- */

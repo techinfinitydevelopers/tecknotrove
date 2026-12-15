@@ -29,6 +29,7 @@ $defs['tt_av_hero'] = [
 	'icon'   => 'eicon-banner',
 	'fields' => array_merge( [
 		$av_accent,
+		[ 'id' => 'layout', 'label' => 'Layout', 'type' => 'select', 'options' => [ 'cutout' => 'Framed with cutouts', 'full' => 'Full-screen photo (basic)' ], 'default' => 'cutout' ],
 		$t( 'eyebrow', 'Eyebrow (used when there is no breadcrumb)' ),
 		$rep( 'crumbs', 'Breadcrumb', [ $t( 'label', 'Label' ), $url( 'url', 'Link (empty for current page)' ) ], [], 'label' ),
 		$t( 'h1', 'H1', 'Heading' ),
@@ -137,7 +138,7 @@ $defs['tt_av_related_content'] = [
 $defs['tt_av_cta'] = [
 	'title'  => 'TT Aviation Bottom CTA',
 	'icon'   => 'eicon-call-to-action',
-	'fields' => array_merge( [ $t( 'heading', 'Heading', 'Talk to our aviation team.' ), $ta( 'body', 'Text' ) ], $av_cta ),
+	'fields' => array_merge( [ $t( 'heading', 'Heading', 'Talk to our aviation team.' ), $ta( 'body', 'Text' ), $im( 'image', 'Photo (right)' ) ], $av_cta ),
 	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/cta', [], [ 'v' => $v ] ); },
 ];
 
@@ -166,4 +167,29 @@ $defs['tt_av_index'] = [
 		$rep( 'rows', 'Rows', [ $t( 'title', 'Title' ), $t( 'desc', 'One-liner' ), $url( 'url', 'Link' ), $im( 'image', 'Preview image' ) ], [], 'title' ),
 	],
 	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/index', [], [ 'v' => $v ] ); },
+];
+
+$defs['tt_av_intro'] = [
+	'title'  => 'TT Aviation Intro (heading + text)',
+	'icon'   => 'eicon-text',
+	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'body', 'Text (one paragraph per line)' ) ],
+	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/intro', [], [ 'v' => $v ] ); },
+];
+$defs['tt_av_image_cards'] = [
+	'title'  => 'TT Aviation Image Cards (hub links)',
+	'icon'   => 'eicon-gallery-grid',
+	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $rep( 'cards', 'Cards', [ $t( 'title', 'Title' ), $ta( 'desc', 'Text' ), $url( 'url', 'Link' ), $t( 'link_label', 'Link label', 'Discover more' ), $im( 'image', 'Image' ) ], [], 'title' ) ],
+	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/image-cards', [], [ 'v' => $v ] ); },
+];
+$defs['tt_av_stats'] = [
+	'title'  => 'TT Aviation Stats (value we deliver)',
+	'icon'   => 'eicon-counter',
+	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'intro', 'Intro' ), $im( 'image', 'Background photo' ), $rep( 'stats', 'Figures', [ $t( 'value', 'Figure' ), $t( 'label', 'Label' ), $ta( 'note', 'Note' ) ], [], 'label' ) ],
+	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/stats', [], [ 'v' => $v ] ); },
+];
+$defs['tt_av_advantage'] = [
+	'title'  => 'TT Aviation Advantage (photo + grid)',
+	'icon'   => 'eicon-info-box',
+	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'intro', 'Intro' ), $rep( 'items', 'Advantages', [ $t( 'icon', 'Icon name', 'Cube' ), $t( 'title', 'Title' ), $t( 'tagline', 'Tagline' ), $ta( 'desc', 'Text' ), $im( 'image', 'Photo' ) ], [], 'title' ) ],
+	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/advantage', [], [ 'v' => $v ] ); },
 ];

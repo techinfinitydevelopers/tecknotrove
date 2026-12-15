@@ -49,3 +49,10 @@ See "Wireframe gap plan" in `wordpress-theme/BUILD_LOG.md`.
 - Highlighter headings: static marker bar on lower part of the line (no animation); `*text*` in heading marks the highlight.
 - Sections should fit one screen on desktop where possible; user flags excess padding quickly.
 - Vercel deploys only on explicit user request (2026-11-04: deployed carousel + fan). Regenerate with tools/static-export.py first.
+
+## Aviation v2 (Nov wireframe, 2026-12-15)
+- Client wireframe: C:\Users\milli\Downloads\Aviation_New_Website_Wireframe_Nov.xlsx (Aviation Page, Aviation Menu, Tech Page Template, TMS Page, Digital Twin Page, OESD sheets).
+- Direction: basic, large-image site like cae.com / thoroughtec.com. Seed: wordpress-theme/tools/seed-aviation-v2.php.
+- Menu = 3 groups (Airside Simulators, Aircraft Maintenance Training Solutions, Technologies and Solutions) from tecknotrove_av_nav().
+- Stats for "Value we deliver" (accidents prevented, fuel saved, turnaround) not supplied for aviation; old site has none.
+- Client aviation photos: wordpress-theme/assets/images/aviation/live/ (downloaded from tecknotrove.com/industries/aviation gallery, max 1200px). Still no maintenance (AMTS) photo.

@@ -100,3 +100,37 @@ function tecknotrove_av_heading( $text ) {
 	}
 	return esc_html( $a ) . '<span class="tt-hl">' . esc_html( $hl ) . '</span>' . esc_html( $b );
 }
+
+/**
+ * Aviation menu as per the Nov wireframe ("Aviation Menu" sheet): three groups, each with its items.
+ * An item links to its page when one exists, otherwise to the group's hub page.
+ */
+function tecknotrove_av_nav() {
+	$hub  = function ( $slug ) { $p = get_page_by_path( $slug, OBJECT, 'hub' ); return $p ? get_permalink( $p ) : home_url( '/aviation/' ); };
+	$prod = function ( $slug, $fallback ) { $p = get_page_by_path( $slug, OBJECT, 'product' ); return $p ? get_permalink( $p ) : $fallback; };
+	$page = function ( $slug, $fallback ) { $p = get_page_by_path( $slug ); return $p ? get_permalink( $p ) : $fallback; };
+	$a = $hub( 'gse-simulators' ); $m = $hub( 'aircraft-maintenance-training' ); $t = $hub( 'supported-technologies' );
+	return [
+		[ 'title' => 'Airside Simulators', 'url' => $a, 'items' => [
+			[ 'Aircraft Pushback Simulator', $prod( 'aircraft-pushback-simulator', $a ) ],
+			[ 'Cargo Loader Simulator', $prod( 'cargo-loader-simulator', $a ) ],
+			[ 'Baggage Tractor Simulator', $prod( 'baggage-tractor-simulator', $a ) ],
+			[ 'Catering Truck Simulator', $prod( 'catering-truck-simulator', $a ) ],
+			[ 'Passenger Boarding Bridge Simulator', $a ],
+			[ 'Airport Driving Simulator', $hub( 'airside-driving-simulators' ) ],
+			[ 'ARFF Simulator', $prod( 'arff-simulator', $a ) ],
+			[ 'Aircraft Refueling Simulator', $a ],
+		] ],
+		[ 'title' => 'Aircraft Maintenance Training Solutions', 'url' => $m, 'items' => [
+			[ 'Line Maintenance Training Solution', $prod( 'line-maintenance-training', $m ) ],
+			[ 'MRO Training Solution', $prod( 'mro-training', $m ) ],
+			[ 'Hangar Management Training Solution', $m ],
+		] ],
+		[ 'title' => 'Technologies and Solutions', 'url' => $t, 'items' => [
+			[ 'Digital Twins', $page( 'digital-twins', $t ) ],
+			[ 'ISTC', $page( 'istc', $t ) ],
+			[ 'TMS', $t ],
+			[ 'Clinical Testing', $t ],
+		] ],
+	];
+}
