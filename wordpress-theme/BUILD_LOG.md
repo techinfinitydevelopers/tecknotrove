@@ -255,3 +255,5 @@ Source: Aviation_New_Website_Wireframe_Nov.xlsx (sheets "Aviation Page", "Aviati
 - Explore solutions: showcase accordion replaced by Advantage-style panel at 20/80 — three tall hub tabs left (active = navy, progress line), photo stage right with hub label, title, intro, product chips and Explore link over a left navy fade; reuses data-av-adv JS (hover/click/keys, 6s autoplay).
 - Hub panel: switches on click (and arrow keys) only, not hover (data-click-only); Advantage panel still switches on hover.
 - Hub panel flipped: photo stage left (80%), hub tabs right (20%).
+- Advantage: new layout option (panel | bento | columns). Built 'bento' (4x3 photo grid, 1 big + 1 wide + 6 small, tagline/text slide up on hover) and 'columns' (8 photo columns, hovered/clicked one widens to show details). LOCAL PREVIEW ONLY: both rendered one after the other on page #20 for the user to choose; seed has a PREVIEW block to remove.
+- Advantage: user chose bento (A); columns preview removed from page #20 (columns layout kept as an Elementor option).

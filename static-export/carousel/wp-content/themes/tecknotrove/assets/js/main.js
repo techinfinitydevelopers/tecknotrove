@@ -477,6 +477,18 @@
     window.addEventListener("resize", function () { if (active >= 0) line.style.height = nodeY(active) + "px"; });
   });
 
+  /* ---------- Aviation: Advantage expanding columns (hover / focus / click opens; stays open) ---------- */
+  document.querySelectorAll('[data-av-cols]').forEach(function (root) {
+    var cols = Array.prototype.slice.call(root.querySelectorAll('[data-av-col]'));
+    function open(c) { cols.forEach(function (x) { var on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-expanded', on ? 'true' : 'false'); }); }
+    var hoverOk = window.matchMedia('(hover: hover) and (min-width: 1024px)').matches;
+    cols.forEach(function (c) {
+      if (hoverOk) c.addEventListener('mouseenter', function () { open(c); });
+      c.addEventListener('focus', function () { open(c); });
+      c.addEventListener('click', function () { open(c); });
+    });
+  });
+
   /* ---------- Aviation: Tecknotrove Advantage list + photo stage (hover/click/keys, autoplay with progress, stops after a click) ---------- */
   document.querySelectorAll('[data-av-adv]').forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-av-adv-tab]'));

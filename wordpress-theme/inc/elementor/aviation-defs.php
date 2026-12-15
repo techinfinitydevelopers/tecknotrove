@@ -190,6 +190,6 @@ $defs['tt_av_stats'] = [
 $defs['tt_av_advantage'] = [
 	'title'  => 'TT Aviation Advantage (photo + grid)',
 	'icon'   => 'eicon-info-box',
-	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'intro', 'Intro' ), $rep( 'items', 'Advantages', [ $t( 'icon', 'Icon name', 'Cube' ), $t( 'title', 'Title' ), $t( 'tagline', 'Tagline' ), $ta( 'desc', 'Text' ), $im( 'image', 'Photo' ) ], [], 'title' ) ],
+	'fields' => [ [ 'id' => 'layout', 'label' => 'Layout', 'type' => 'select', 'options' => [ 'panel' => 'List + photo panel', 'bento' => 'Bento photo grid', 'columns' => 'Expanding photo columns' ], 'default' => 'panel' ], $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'intro', 'Intro' ), $rep( 'items', 'Advantages', [ $t( 'icon', 'Icon name', 'Cube' ), $t( 'title', 'Title' ), $t( 'tagline', 'Tagline' ), $ta( 'desc', 'Text' ), $im( 'image', 'Photo' ) ], [], 'title' ) ],
 	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/advantage', [], [ 'v' => $v ] ); },
 ];

@@ -51,6 +51,7 @@ Since 2002, Tecknotrove has delivered more than 1,000 simulation projects across
 		] ),
 	] ),
 	tt_section( 'tt_av_advantage', [
+		'layout' => 'bento',
 		'label' => 'Tecknotrove Advantage', 'heading' => 'Why airports and ground handlers choose Tecknotrove',
 		'intro' => 'More than two decades of simulation projects, built in-house and supported worldwide.',
 		'items' => tt_rows( [

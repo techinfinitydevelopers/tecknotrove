@@ -5,6 +5,8 @@
 $items = array_values( $v['items'] ?? [] );
 if ( ! $items ) return;
 $uid = 'ttadv' . wp_unique_id();
+$layout = in_array( $v['layout'] ?? 'panel', [ 'bento', 'columns' ], true ) ? $v['layout'] : 'panel';
+if ( 'panel' !== $layout ) { tecknotrove_el_render_part( 'aviation/advantage-' . $layout, [], [ 'v' => $v, 'items' => $items ] ); return; }
 ?>
 <section class="bg-[var(--av-bg-soft)] py-16 sm:py-20 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-14">
 	<div class="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10">
