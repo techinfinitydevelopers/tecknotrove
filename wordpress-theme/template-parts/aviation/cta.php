@@ -4,7 +4,7 @@ $img = ! empty( $v['image'] ) ? $v['image'] : get_template_directory_uri() . '/a
 ?>
 <section id="contact" class="overflow-hidden bg-[#16478e] text-white">
 	<div class="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[1.1fr_1fr]">
-		<div class="px-5 py-20 sm:px-8 sm:py-24 lg:py-28 lg:pl-10 lg:pr-16">
+		<div data-anim="left" class="px-5 py-20 sm:px-8 sm:py-24 lg:py-28 lg:pl-10 lg:pr-16">
 			<p class="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#8fd3f7]">Get in touch</p>
 			<h2 data-hl class="tt-av-h2 tt-av-on-blue mt-4 text-balance text-[2.2rem] sm:text-[3rem] lg:text-[3.4rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore ?></h2>
 			<?php if ( ! empty( $v['body'] ) ) : ?><p class="mt-6 max-w-xl text-[17px] leading-relaxed text-white/80"><?php echo esc_html( $v['body'] ); ?></p><?php endif; ?>

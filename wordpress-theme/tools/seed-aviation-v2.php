@@ -12,13 +12,10 @@ require __DIR__ . '/seed-aviation-copy.php';
 $live = $av . 'live/'; // client photos from tecknotrove.com/industries/aviation (gallery + banner)
 
 tt_set_elementor( $av_page, [
-	tt_section( 'tt_av_hero', [
-		'layout' => 'full', 'accent' => $A, 'eyebrow' => 'Tecknotrove Aviation',
-		'h1' => 'Aviation Training Simulators for Airports, Airlines and Ground Handlers',
-		'image' => tt_img( $live . 'pushback-simulator-operator.webp' ),
-		'cta1_label' => 'Get In Touch', 'cta1_url' => tt_link( '#contact' ),
-		'cta2_label' => 'Brochure', 'cta2_url' => tt_link( '#brochure' ),
-	] ),
+	// Hero + navbar kept as the earlier cutout design (user request 2026-12-15).
+	$hero( [], 'Aviation Training Simulators for Airports, Airlines and Ground Handlers',
+		"Tecknotrove designs and manufactures training simulators and VR training solutions for the aviation industry. Our simulators are built for airports, airlines, ground handlers, aviation training institutes and MRO training institutes, and they cover the equipment and vehicles that operate on the airside: aircraft pushback and towing, cargo loaders, baggage tractors, catering trucks, passenger buses, fire trucks and airside light vehicles.\nEvery system is designed and built at our manufacturing facility in Gujarat, India, and supplied worldwide through authorised distribution and integration partners in India, the Middle East, Africa, Europe and Southeast Asia. Since 2002, Tecknotrove has delivered more than 1,000 simulation projects across 28 countries.",
+		$img . 'sector-aviation.jpg', 'Request a Quote', 'Download the Airside Simulator Brochure' ),
 	tt_section( 'tt_av_intro', [
 		'label' => 'Aviation training',
 		'heading' => 'Simulators and VR training for *every role on the airside and in the hangar.*',

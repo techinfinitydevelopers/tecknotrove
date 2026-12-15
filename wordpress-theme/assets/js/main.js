@@ -717,6 +717,21 @@
     pxUpdate();
   }
 
+  /* ---------- Text slide-in from left / right ---------- */
+  var animEls = Array.prototype.slice.call(document.querySelectorAll("[data-anim]"));
+  if (animEls.length) {
+    var animCheck = function () {
+      var vh = window.innerHeight;
+      animEls = animEls.filter(function (el) {
+        if (el.getBoundingClientRect().top < vh * 0.88) { el.classList.add("is-in"); return false; }
+        return true;
+      });
+      if (!animEls.length) window.removeEventListener("scroll", animCheck);
+    };
+    if (reduceMotion) animEls.forEach(function (el) { el.classList.add("is-in"); });
+    else { window.addEventListener("scroll", animCheck, { passive: true }); window.addEventListener("load", animCheck); animCheck(); }
+  }
+
   /* ---------- Generic scroll-reveal: [data-reveal] fades/slides in ---------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
   if (revealEls.length) {

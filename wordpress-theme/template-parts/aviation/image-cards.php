@@ -5,8 +5,8 @@ if ( ! $cards ) return;
 ?>
 <section class="bg-[var(--av-bg)] py-20 sm:py-28">
 	<div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
-		<?php if ( ! empty( $v['label'] ) ) : ?><p class="text-[13px] font-semibold uppercase tracking-[0.2em] text-[var(--av-accent)]"><?php echo esc_html( $v['label'] ); ?></p><?php endif; ?>
-		<?php if ( ! empty( $v['heading'] ) ) : ?><h2 data-hl class="tt-av-h2 mt-4 text-balance text-[2.2rem] text-[var(--av-ink)] sm:text-[3.2rem] lg:text-[3.6rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore ?></h2><?php endif; ?>
+		<div data-anim="left"><?php if ( ! empty( $v['label'] ) ) : ?><p class="text-[13px] font-semibold uppercase tracking-[0.2em] text-[var(--av-accent)]"><?php echo esc_html( $v['label'] ); ?></p><?php endif; ?>
+		<?php if ( ! empty( $v['heading'] ) ) : ?><h2 data-hl class="tt-av-h2 mt-4 text-balance text-[2.2rem] text-[var(--av-ink)] sm:text-[3.2rem] lg:text-[3.6rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore ?></h2><?php endif; ?></div>
 		<div data-stagger class="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-<?php echo count( $cards ) >= 3 ? '3' : count( $cards ); ?> lg:gap-6">
 			<?php foreach ( $cards as $c ) : ?>
 				<a href="<?php echo esc_url( $c['url'] ?: '#' ); ?>" data-reveal class="tt-av-icard group relative flex h-[520px] flex-col justify-end overflow-hidden rounded-2xl bg-[#062440] text-white sm:h-[600px]">

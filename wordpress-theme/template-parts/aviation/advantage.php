@@ -5,11 +5,11 @@ $items = array_values( $v['items'] ?? [] );
 <section class="bg-[var(--av-bg-soft)] py-20 sm:py-28">
 	<div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
 		<div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-20">
-			<div>
+			<div data-anim="left">
 				<?php if ( ! empty( $v['label'] ) ) : ?><p class="text-[13px] font-semibold uppercase tracking-[0.2em] text-[var(--av-accent)]"><?php echo esc_html( $v['label'] ); ?></p><?php endif; ?>
 				<h2 data-hl class="tt-av-h2 mt-4 text-balance text-[2.2rem] text-[var(--av-ink)] sm:text-[3.2rem] lg:text-[3.6rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore ?></h2>
 			</div>
-			<?php if ( ! empty( $v['intro'] ) ) : ?><p class="text-[17px] leading-relaxed text-[var(--av-ink-dim)]"><?php echo esc_html( $v['intro'] ); ?></p><?php endif; ?>
+			<?php if ( ! empty( $v['intro'] ) ) : ?><p data-anim="right" class="text-[17px] leading-relaxed text-[var(--av-ink-dim)]"><?php echo esc_html( $v['intro'] ); ?></p><?php endif; ?>
 		</div>
 		<div data-stagger class="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
 			<?php foreach ( $items as $i => $it ) : ?>

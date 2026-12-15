@@ -710,15 +710,10 @@ li:has(> .tt-av-showitem[aria-current="true"]) > .tt-av-showbar { transform: sca
 /* Aviation v2 (Nov wireframe): basic nav, image cards */
 .tt-av-link { color: inherit; opacity: .9; transition: opacity .2s ease; }
 .tt-av-link:hover { opacity: 1; }
-.tt-av-nav { color: #fff; }
-.tt-av-nav.is-solid:not(.is-open) { color: #062440; }
-.tt-av-nav.is-solid:not(.is-open) .tt-av-nav-bar { background: #ffffff !important; box-shadow: 0 1px 0 rgba(6,36,64,.08); }
 .tt-av-icard-img { transition: transform 1s cubic-bezier(.2,.7,.2,1); }
 .tt-av-icard:hover .tt-av-icard-img { transform: scale(1.06); }
 .tt-av-icard-go { transition: transform .3s ease, background-color .3s ease; }
 .tt-av-icard:hover .tt-av-icard-go { transform: translateX(4px); background: #8fd3f7; color: #062440; }
-.tt-av-burger > span, .tt-av-nav.is-solid:not(.is-open) .tt-av-burger > span:last-child { background: transparent !important; color: inherit !important; }
-.tt-av-burger { color: inherit !important; }
 
 /* Aviation v2: light / dark theme tokens (toggle in the aviation navbar) */
 :root { --av-bg: #ffffff; --av-bg-alt: #e6f4fa; --av-bg-soft: #f4f9fc; --av-ink: #062440; --av-ink-dim: #4d5b70; --av-accent: #16478e; --av-chip: #e6f4fa; --av-hl: #7cc8f2; }
@@ -727,8 +722,6 @@ html[data-theme="dark"] body { background: #061423; }
 .tt-av-h2 .tt-hl { --hl: var(--av-hl); }
 .tt-av-on-dark .tt-hl { --hl: #0091d1; color: #fff; }
 .tt-av-on-blue .tt-hl { --hl: #8fd3f7; color: #062440; }
-.tt-av-nav.is-solid:not(.is-open) { color: var(--av-ink); }
-.tt-av-nav.is-solid:not(.is-open) .tt-av-nav-bar { background: var(--av-bg) !important; box-shadow: 0 1px 0 rgba(127,150,175,.18); }
 html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-logo-w { opacity: 1; }
 html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-logo-b { opacity: 0; }
 .tt-av-theme .tt-av-sun { display: none; }
@@ -742,3 +735,17 @@ html[data-theme="dark"] { --av-line: rgba(255,255,255,.14); }
 .tt-av-on-blue .tt-hl { --hl: #062440; color: #fff; }
 .tt-av-adv-img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .tt-av-adv:hover .tt-av-adv-img { transform: scale(1.07); }
+
+/* Text slide-in: [data-anim="left|right|up"] fades in while travelling from that side */
+[data-anim] { opacity: 0; transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+[data-anim="left"] { transform: translateX(-56px); }
+[data-anim="right"] { transform: translateX(56px); }
+[data-anim="up"] { transform: translateY(40px); }
+[data-anim].is-in { opacity: 1; transform: none; }
+[data-anim] > * { transition: inherit; }
+@media (prefers-reduced-motion: reduce) { [data-anim] { opacity: 1; transform: none; transition: none; } }
+
+/* pill navbar restored: theme button follows the logo/menu colour switch */
+.tt-av-theme { color: #fff; }
+.tt-av-nav.is-solid:not(.is-open) .tt-av-theme { color: #062440; }
+html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-theme, html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-burger { color: #fff; }
