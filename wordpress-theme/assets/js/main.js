@@ -119,8 +119,8 @@
     onEnquireScroll();
   }
 
-  /* ---------- Magnetic buttons (.tt-btn) ---------- */
-  if (!reduceMotion) {
+  /* ---------- Magnetic buttons (.tt-btn) — disabled 2026-12-15: buttons keep only the hover colour sweep ---------- */
+  if (false && !reduceMotion) {
     document.querySelectorAll(".tt-btn").forEach(function (btn) {
       var x = 0, y = 0, targetX = 0, targetY = 0, raf = null;
 
@@ -239,7 +239,7 @@
     el.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
 
-  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+  if (false && !reduceMotion && window.matchMedia("(hover: hover)").matches) { // disabled 2026-12-15
     // Magnetic pull on the two focal buttons only (hero primary CTA, navbar Enquire Now).
     var magnets = [];
     var heroBtn = document.querySelector("[data-av-hero-copy] a");
@@ -259,7 +259,7 @@
   // Click ripple on pill buttons.
   document.addEventListener("pointerdown", function (e) {
     var b = e.target.closest && e.target.closest('#tt-av-nav a[href="#contact"], [data-av-hero-copy] a, #contact a');
-    if (!b || reduceMotion) return;
+    if (true || !b || reduceMotion) return; // ripple disabled 2026-12-15
     var r = b.getBoundingClientRect();
     var d = Math.max(r.width, r.height) * 2;
     var s = document.createElement("span");
@@ -475,6 +475,40 @@
     });
     open(0);
     window.addEventListener("resize", function () { if (active >= 0) line.style.height = nodeY(active) + "px"; });
+  });
+
+  /* ---------- Aviation: Tecknotrove Advantage list + photo stage (hover/click/keys, autoplay with progress, stops after a click) ---------- */
+  document.querySelectorAll('[data-av-adv]').forEach(function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-av-adv-tab]'));
+    var panels = root.querySelectorAll('[data-av-adv-panel]');
+    var dur = parseInt(root.getAttribute('data-autoplay'), 10) || 5000;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cur = 0, stopped = reduce, paused = false, t0 = 0, elapsed = 0, raf = 0, visible = false;
+    function show(i) {
+      cur = (i + tabs.length) % tabs.length; elapsed = 0; t0 = performance.now();
+      tabs.forEach(function (t, k) { var on = k === cur; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; var f = t.querySelector('[data-av-adv-fill]'); if (f) f.style.transform = 'scaleX(0)'; });
+      panels.forEach(function (p, k) { p.classList.toggle('is-on', k === cur); });
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      if (stopped || paused || !visible) { t0 = now - elapsed; return; }
+      elapsed = now - t0;
+      var f = tabs[cur].querySelector('[data-av-adv-fill]'); if (f) f.style.transform = 'scaleX(' + Math.min(1, elapsed / dur) + ')';
+      if (elapsed >= dur) show(cur + 1);
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('mouseenter', function () { if (k !== cur) show(k); });
+      t.addEventListener('focus', function () { if (k !== cur) show(k); });
+      t.addEventListener('click', function () { stopped = true; show(k); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); stopped = true; show(cur + d); tabs[cur].focus(); }
+      });
+    });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(root); else visible = true;
+    show(0); raf = requestAnimationFrame(tick);
   });
 
   /* ---------- Aviation: showcase accordion (hubs): click/hover-intent opens, autoplay + progress bar, pause on hover/focus, stops after a click ---------- */

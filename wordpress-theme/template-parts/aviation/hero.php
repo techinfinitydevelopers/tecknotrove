@@ -54,7 +54,7 @@ if ( $paras ) {
 			<?php $h = preg_split( '/\s+(?=for\s)/i', (string) $v['h1'], 2 ); ?>
 			<h1 data-hl class="tt-av-h1 max-w-[22ch] text-[2.4rem] font-black leading-[1.04] tracking-[-0.045em] sm:text-6xl lg:text-[4rem]">
 				<span class="block overflow-hidden pb-[0.06em]"><span style="--d:.15s" class="tt-av-rise block"><?php echo esc_html( $h[0] ); ?></span></span>
-				<?php if ( ! empty( $h[1] ) ) : ?><span style="--d:.35s" class="tt-av-in mt-1 block"><span class="tt-hl tt-hl-hero"><?php echo esc_html( $h[1] ); ?></span></span><?php endif; ?>
+				<?php if ( ! empty( $h[1] ) ) : ?><span style="--d:.35s" class="tt-av-in mt-1 block"><?php echo esc_html( $h[1] ); ?></span><?php endif; ?>
 			</h1>
 			<?php if ( $lead ) : ?><p style="--d:.3s" class="tt-av-in mt-5 max-w-md text-[15px] leading-relaxed text-white/80 lg:hidden"><?php echo esc_html( $lead ); ?></p><?php endif; ?>
 		</div>
@@ -72,7 +72,7 @@ if ( $paras ) {
 			<div style="--d:.6s" class="tt-av-in tt-av-cut tt-av-cut-r absolute bottom-0 right-0 z-20 hidden w-[min(500px,42%)] bg-bg pl-6 pt-6 text-ink lg:block">
 				<div class="flex items-start gap-4">
 					<span class="tt-av-thumbs relative block h-[84px] w-[112px] shrink-0 overflow-hidden rounded-xl bg-[#b6dce6]" aria-hidden="true">
-						<?php foreach ( [ 'terrain-1.jpg', 'cargo-sim-view.jpg', 'training-module.jpg' ] as $k => $f ) : ?><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/aviation/' . $f ); ?>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" style="--k: <?php echo (int) $k; ?>;" /><?php endforeach; ?>
+						<?php foreach ( [ 'new/airside-driving-simulator.webp', 'new/airside-safety-training.webp', 'new/baggage-tractor-simulator.webp' ] as $k => $f ) : ?><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/aviation/' . $f ); ?>" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" style="--k: <?php echo (int) $k; ?>;" /><?php endforeach; ?>
 						<span class="mono-label absolute bottom-1.5 left-1.5 rounded-full bg-[#062440] px-2 py-0.5 text-[8.5px] text-white"><span class="tt-av-live mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#ff5a4e] align-middle"></span>Sim view</span>
 					</span>
 					<p class="text-[15px] leading-relaxed"><?php echo esc_html( $lead ); ?></p>

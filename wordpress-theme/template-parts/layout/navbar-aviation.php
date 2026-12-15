@@ -22,7 +22,7 @@ $here   = (int) get_queried_object_id();
 				<?php foreach ( $menu as $m ) : $hub = $m['hub']; $label = trim( str_replace( [ ' Training Solutions', ' & Services', ' Simulators' ], '', html_entity_decode( $hub->post_title, ENT_QUOTES ) ) ); ?>
 					<a href="<?php echo esc_url( get_permalink( $hub ) ); ?>" class="rounded-full px-3 py-2 font-medium transition-colors hover:text-[#062440]<?php echo $here === $hub->ID ? ' bg-[#e6f4fa] text-[#062440]' : ' text-[#062440]/55'; ?>"><?php echo esc_html( $label ); ?></a>
 				<?php endforeach; ?>
-				<a href="#contact" data-av-menu-close class="ml-2 rounded-full bg-[#062440] px-5 py-2.5 font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.15)] transition-transform hover:-translate-y-0.5">Enquire Now</a>
+				<a href="#contact" data-av-menu-close class="group relative isolate ml-2 overflow-hidden rounded-full bg-[#062440] px-5 py-2.5 font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><span aria-hidden="true" class="absolute inset-0 -z-10 origin-left scale-x-0 bg-[var(--blue-brand)] transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-x-100"></span>Enquire Now</a>
 			</div>
 
 			<div class="flex items-center justify-self-end gap-5">

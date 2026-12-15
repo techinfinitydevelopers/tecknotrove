@@ -56,3 +56,6 @@ See "Wireframe gap plan" in `wordpress-theme/BUILD_LOG.md`.
 - Menu = 3 groups (Airside Simulators, Aircraft Maintenance Training Solutions, Technologies and Solutions) from tecknotrove_av_nav().
 - Stats for "Value we deliver" (accidents prevented, fuel saved, turnaround) not supplied for aviation; old site has none.
 - Client aviation photos: wordpress-theme/assets/images/aviation/live/ (downloaded from tecknotrove.com/industries/aviation gallery, max 1200px). Still no maintenance (AMTS) photo.
+- Windows PowerShell blocks vercel.ps1: use vercel.cmd. GitHub pushes need gh active account techinfinitydevelopers (not millisheth1104).
+
+- Aviation photos: client-supplied set in `wordpress-theme/assets/images/aviation/new/` (source: Downloads/Tecknotrove/Aviation Images). Section headings are plain (no highlighter) since 2026-12-15; hero subline still highlighted. Hub section = accordion (tt_av_hub_sections).

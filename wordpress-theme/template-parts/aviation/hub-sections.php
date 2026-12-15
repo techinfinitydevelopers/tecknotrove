@@ -6,14 +6,14 @@ $hubs   = array_values( $v['hubs'] );
 $prods  = fn( $h ) => array_values( array_filter( array_map( fn( $l ) => array_map( 'trim', explode( '|', $l ) ), preg_split( '/\r?\n/', trim( $h['products'] ?? '' ) ) ), fn( $p ) => '' !== $p[0] ) );
 $uid    = 'ttacc' . wp_unique_id();
 ?>
-<section class="tt-av-sheet bg-bg-elevated pb-16 pt-14 sm:pb-20 sm:pt-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-28" style="--accent: <?php echo esc_attr( $accent ); ?>;">
+<section class="tt-av-sheet bg-[var(--av-bg)] pb-16 pt-14 sm:pb-20 sm:pt-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-28" style="--accent: <?php echo esc_attr( $accent ); ?>;">
 	<div class="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
 		<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
 			<div>
 				<p class="mono-label tt-av-eyebrow mb-4 text-[13px] font-semibold" style="color: <?php echo esc_attr( $accent ); ?>;"><?php echo esc_html( $v['label'] ?? 'Aviation hubs' ); ?></p>
-				<?php if ( ! empty( $v['heading'] ) ) : ?><h2 data-hl class="tt-av-h2 text-balance text-[2.1rem] sm:text-[3rem] lg:text-[3.3rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore -- escaped inside ?></h2><?php endif; ?>
+				<?php if ( ! empty( $v['heading'] ) ) : ?><h2 class="tt-av-h2 text-balance text-[var(--av-ink)] text-[2.1rem] sm:text-[3rem] lg:text-[3.3rem]"><?php echo tecknotrove_av_heading( $v['heading'] ); // phpcs:ignore -- escaped inside ?></h2><?php endif; ?>
 			</div>
-			<?php if ( ! empty( $v['intro'] ) ) : ?><p class="max-w-sm text-[15px] leading-relaxed text-ink-dim lg:pb-1 lg:text-right"><?php echo esc_html( $v['intro'] ); ?></p><?php endif; ?>
+			<?php if ( ! empty( $v['intro'] ) ) : ?><p class="max-w-sm text-[15px] leading-relaxed text-[var(--av-ink-dim)] lg:pb-1 lg:text-right"><?php echo esc_html( $v['intro'] ); ?></p><?php endif; ?>
 		</div>
 
 		<?php if ( $hubs ) : ?>

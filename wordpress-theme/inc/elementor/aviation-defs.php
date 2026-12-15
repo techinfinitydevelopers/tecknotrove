@@ -170,9 +170,9 @@ $defs['tt_av_index'] = [
 ];
 
 $defs['tt_av_intro'] = [
-	'title'  => 'TT Aviation Intro (heading + text)',
+	'title'  => 'TT Aviation Intro (text over background image)',
 	'icon'   => 'eicon-text',
-	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'body', 'Text (one paragraph per line)' ) ],
+	'fields' => [ $t( 'label', 'Small label' ), $t( 'heading', 'Heading' ), $ta( 'body', 'Text (one paragraph per line)' ), $im( 'image', 'Background image' ) ],
 	'render' => function ( $v ) { tecknotrove_el_render_part( 'aviation/intro', [], [ 'v' => $v ] ); },
 ];
 $defs['tt_av_image_cards'] = [

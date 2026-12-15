@@ -520,7 +520,7 @@ li:has(> .tt-av-showitem[aria-current="true"]) > .tt-av-showbar { transform: sca
   .tt-av-acc-item.is-open { flex-grow: 6; }
   .tt-av-acc-strip { flex-direction: column; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
   .tt-av-acc-vtitle { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 1.05rem; max-height: calc(100% - 3.5rem); }
-  .tt-av-acc-card { left: 1rem; bottom: 1rem; right: auto; width: min(430px, calc(100% - 2rem)); }
+  .tt-av-acc-card { right: 1rem; bottom: 1rem; left: auto; width: min(430px, calc(100% - 2rem)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tt-av-acc-item, .tt-av-acc-img, .tt-av-acc-card, .tt-av-acc-shade { transition: none !important; }
@@ -749,3 +749,30 @@ html[data-theme="dark"] { --av-line: rgba(255,255,255,.14); }
 .tt-av-theme { color: #fff; }
 .tt-av-nav.is-solid:not(.is-open) .tt-av-theme { color: #062440; }
 html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-theme, html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-burger { color: #fff; }
+
+/* Aviation: Tecknotrove Advantage — list + crossfading photo stage */
+.tt-av-adv-list { border-top: 1px solid var(--av-line, rgba(6,36,64,.12)); }
+.tt-av-adv-tab { position: relative; display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: .75rem; width: 100%; padding: .62rem .25rem; text-align: left; border-bottom: 1px solid var(--av-line, rgba(6,36,64,.12)); color: var(--av-ink-dim); cursor: pointer; transition: color .3s ease, padding .35s cubic-bezier(.2,.7,.2,1); }
+.tt-av-adv-tab:hover { color: var(--av-ink); }
+.tt-av-adv-tab.is-on { color: var(--av-ink); padding-left: .9rem; }
+.tt-av-adv-tab:focus-visible { outline: 2px solid #16478e; outline-offset: 2px; border-radius: .4rem; }
+.tt-av-adv-n { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tt-av-adv-tab.is-on .tt-av-adv-n { color: var(--av-accent); }
+.tt-av-adv-t { font-size: 1.08rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.tt-av-adv-ic { display: flex; height: 2.1rem; width: 2.1rem; align-items: center; justify-content: center; border-radius: 999px; color: #16478e; background: color-mix(in srgb, #16478e 10%, transparent); opacity: 0; transform: translateX(-8px) scale(.8); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1), background .3s ease, color .3s ease; }
+.tt-av-adv-tab:hover .tt-av-adv-ic { opacity: .6; transform: none; }
+.tt-av-adv-tab.is-on .tt-av-adv-ic { opacity: 1; transform: none; background: #16478e; color: #fff; }
+.tt-av-adv-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.tt-av-adv-bar > span { display: block; height: 100%; background: #16478e; transform: scaleX(0); transform-origin: left; }
+.tt-av-adv-tab.is-on::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px; background: #16478e; }
+.tt-av-adv-panel { position: absolute; inset: 0; margin: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.tt-av-adv-panel.is-on { opacity: 1; visibility: visible; transition: opacity .7s ease; z-index: 1; }
+.tt-av-adv-img { transform: scale(1.08); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.tt-av-adv-panel.is-on .tt-av-adv-img { transform: scale(1); }
+.tt-av-adv-cap > * { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.tt-av-adv-panel.is-on .tt-av-adv-cap > * { opacity: 1; transform: none; }
+.tt-av-adv-panel.is-on .tt-av-adv-cap > :nth-child(2) { transition-delay: .15s; }
+.tt-av-adv-panel.is-on .tt-av-adv-cap > :nth-child(3) { transition-delay: .22s; }
+.tt-av-adv-panel.is-on .tt-av-adv-cap > :nth-child(4) { transition-delay: .3s; }
+.tt-av-adv-big { position: absolute; right: 1.5rem; bottom: .6rem; font-size: clamp(4.5rem, 9vw, 8.5rem); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.45); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .tt-av-adv-img, .tt-av-adv-cap > *, .tt-av-adv-panel { transition: none !important; } }

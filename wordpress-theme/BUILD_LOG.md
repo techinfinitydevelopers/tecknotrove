@@ -231,3 +231,23 @@ Source: Aviation_New_Website_Wireframe_Nov.xlsx (sheets "Aviation Page", "Aviati
 - Real client photos (user approved download): 10 photos from tecknotrove.com/industries/aviation (gallery + banner; icon tiles skipped) saved as webp in assets/images/aviation/live/ (1200px wide, banner 1384x469). Used for hero (pushback simulator operator), hub cards (apron, airside safety, training lab), stats photo (airport driving), all 8 Advantage cards, CTA photo (towing cab). `$live` path in seed-aviation-v2.php.
 - Text slide-in: [data-anim=left|right|up] fades in while sliding 56px from that side when 12% into view (JS rect check, CSS transition 0.9-1s). Applied: intro (heading left, text right), hub cards heading (left), stats (text left, photo right), Advantage (heading left, intro right), CTA text (left). Verified 8 elements start offset and all turn on while scrolling. Not yet deployed.
 - Hero + navbar reverted to the earlier cutout hero and white pill navbar (user request); rest of the v2 page kept. Theme (dark/light) button added to the pill navbar's right side; v2 CSS overrides that broke the pill navbar (white bar after hero, burger span reset) removed.
+- Deployed 83be835 static export to Vercel (carousel + fan) after user re-logged in (vercel.cmd login; PowerShell blocks vercel.ps1). Live /aviation/ shows cutout hero, Advantage photo cards, client photos load (200).
+- Bottom CTA reverted to the earlier orange card (cta.php from d0de32f), on user request; applies to all aviation pages.
+
+## 2026-12-15 — Aviation: intro over photo, hub accordion, plain headings, client photos
+- Intro (tt_av_intro) now sits on a full-bleed background photo (airside-terrain-banner) with a flat navy scrim; new `image` field.
+- "Explore our aviation training solutions" changed from 3 image cards to the showcase accordion (tt_av_hub_sections), 3 groups from tecknotrove_av_nav() with their items as chips.
+- Highlighter removed from all section headings (tecknotrove_av_heading returns plain text, strips *markers*). Hero subline highlight kept.
+- 12 client photos from Downloads/Tecknotrove/Aviation Images → assets/images/aviation/new/*.webp (max 2200px). Used on hero, intro, accordion, stats, advantage, CTA, hero thumbnails; v2 seed also remaps old aviation photos on all hub + product pages.
+- Tecknotrove Advantage: photo cards replaced with a one-screen 4 x 2 grid of icon items (hairline dividers, icon fills blue on hover); item images no longer shown.
+- Tecknotrove Advantage reworked again (user wanted photos + less generic): one-screen split — numbered list left, large crossfading photo stage right with tagline/title/desc and outlined number; hover/focus/arrow keys switch, autoplay 5s with progress line, stops on click, pauses on hover, reduced-motion safe.
+- Advantage: photo stage now stretches to the left column (top of label to last list item, equal heights); list rows tightened so all 8 fit.
+- Orange CTA: background photo (seed image, pushback-sim-4) in grayscale under an 86% orange tint, slight parallax; grid + glow kept.
+- Orange CTA: tint lowered 86% -> 62% so the photo shows more; orange fade on the text side (left) keeps heading/body readable.
+- Orange CTA: tint lowered again 62% -> 40% (left fade .6 -> .35).
+- Orange CTA with photo: text switched to white (heading with soft shadow), left fade now dark brown instead of orange, buttons light + outline-light. Without an image the card falls back to the old dark-on-orange look.
+- Hub accordion: open panel's info card moved to the bottom-right corner (desktop).
+- Intro over photo: heading + text stacked on the left only; navy fade on the left, photo clear on the right (overall tint 70% -> 35%).
+- Aviation page hero: bottom-right intro box (Sim view thumb + text + Read more) removed by emptying the hero intro on page #20 only (hub/product heroes unchanged). Its full text moved into the 'Aviation training' intro section (3 paragraphs: equipment list, Gujarat facility + partner regions, since 2002 / 1,000+ projects / 28 countries).
+- Buttons site-wide: kept only the hover colour sweep. Disabled the magnetic cursor-pull on all .tt-btn, the aviation focal-button magnet and the click ripple (main.js, guarded with false). Aviation nav 'Enquire Now' pill: hover lift replaced by a blue sweep fill.
+- Hero subline highlighter removed (hero.php); no highlighter left on aviation pages.
