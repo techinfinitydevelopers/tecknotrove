@@ -776,3 +776,17 @@ html[data-theme="dark"] .tt-av-nav.is-solid:not(.is-open) .tt-av-theme, html[dat
 .tt-av-adv-panel.is-on .tt-av-adv-cap > :nth-child(4) { transition-delay: .3s; }
 .tt-av-adv-big { position: absolute; right: 1.5rem; bottom: .6rem; font-size: clamp(4.5rem, 9vw, 8.5rem); font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.45); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .tt-av-adv-img, .tt-av-adv-cap > *, .tt-av-adv-panel { transition: none !important; } }
+
+/* Aviation: hub panel (20/80) — tall tabs on the left, reuses the Advantage stage + JS */
+.tt-av-hub-list { gap: .6rem; }
+.tt-av-hub-tab { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; width: 100%; min-height: 7rem; padding: 1.1rem 1.15rem 1.2rem; text-align: left; border-radius: 1.1rem; border: 1px solid var(--av-line, rgba(6,36,64,.12)); background: transparent; color: var(--av-ink-dim); cursor: pointer; overflow: hidden; transition: background .35s ease, color .3s ease, border-color .3s ease; }
+.tt-av-hub-tab:hover { color: var(--av-ink); border-color: color-mix(in srgb, #16478e 35%, transparent); }
+.tt-av-hub-tab.is-on { background: #062440; border-color: #062440; color: #fff; }
+.tt-av-hub-tab.is-on .tt-av-adv-n { color: #8fd3f7; }
+.tt-av-hub-tab:focus-visible { outline: 2px solid #16478e; outline-offset: 2px; }
+.tt-av-hub-t { font-size: 1.05rem; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; padding-right: 1.6rem; }
+.tt-av-hub-go { position: absolute; right: 1rem; bottom: 1.15rem; opacity: 0; transform: translateX(-6px); transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+.tt-av-hub-tab:hover .tt-av-hub-go, .tt-av-hub-tab.is-on .tt-av-hub-go { opacity: 1; transform: none; }
+.tt-av-hub-tab .tt-av-adv-bar { left: 1.15rem; right: 1.15rem; bottom: .55rem; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); }
+.tt-av-hub-tab:not(.is-on) .tt-av-adv-bar { background: transparent; }
+.tt-av-hub-tab .tt-av-adv-bar > span { background: #8fd3f7; }

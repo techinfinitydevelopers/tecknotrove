@@ -251,3 +251,7 @@ Source: Aviation_New_Website_Wireframe_Nov.xlsx (sheets "Aviation Page", "Aviati
 - Aviation page hero: bottom-right intro box (Sim view thumb + text + Read more) removed by emptying the hero intro on page #20 only (hub/product heroes unchanged). Its full text moved into the 'Aviation training' intro section (3 paragraphs: equipment list, Gujarat facility + partner regions, since 2002 / 1,000+ projects / 28 countries).
 - Buttons site-wide: kept only the hover colour sweep. Disabled the magnetic cursor-pull on all .tt-btn, the aviation focal-button magnet and the click ripple (main.js, guarded with false). Aviation nav 'Enquire Now' pill: hover lift replaced by a blue sweep fill.
 - Hero subline highlighter removed (hero.php); no highlighter left on aviation pages.
+- Pushed a2a879a to main; static export redeployed to tecknotrove-carousel and tecknotrove-fan (Vercel prod), live pages verified.
+- Explore solutions: showcase accordion replaced by Advantage-style panel at 20/80 — three tall hub tabs left (active = navy, progress line), photo stage right with hub label, title, intro, product chips and Explore link over a left navy fade; reuses data-av-adv JS (hover/click/keys, 6s autoplay).
+- Hub panel: switches on click (and arrow keys) only, not hover (data-click-only); Advantage panel still switches on hover.
+- Hub panel flipped: photo stage left (80%), hub tabs right (20%).

@@ -482,6 +482,7 @@
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-av-adv-tab]'));
     var panels = root.querySelectorAll('[data-av-adv-panel]');
     var dur = parseInt(root.getAttribute('data-autoplay'), 10) || 5000;
+    var clickOnly = root.hasAttribute('data-click-only'); // switch on click/keys only, not hover
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var cur = 0, stopped = reduce, paused = false, t0 = 0, elapsed = 0, raf = 0, visible = false;
     function show(i) {
@@ -497,8 +498,10 @@
       if (elapsed >= dur) show(cur + 1);
     }
     tabs.forEach(function (t, k) {
-      t.addEventListener('mouseenter', function () { if (k !== cur) show(k); });
-      t.addEventListener('focus', function () { if (k !== cur) show(k); });
+      if (!clickOnly) {
+        t.addEventListener('mouseenter', function () { if (k !== cur) show(k); });
+        t.addEventListener('focus', function () { if (k !== cur) show(k); });
+      }
       t.addEventListener('click', function () { stopped = true; show(k); });
       t.addEventListener('keydown', function (e) {
         var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
